@@ -1,114 +1,64 @@
-<!doctype html>
-<html lang="id">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#105638">
-<meta name="description" content="Aplikasi petugas pembayaran PAB Jala Amertha">
-<link rel="manifest" href="./manifest.webmanifest">
-<link rel="icon" href="./logo.png">
-<title>PAB Jala Amertha · Petugas</title>
-<style>
-:root{--green:#105638;--green2:#18794e;--bg:#f3f6f4;--ink:#17251d;--muted:#64746b;--line:#dce5df;--white:#fff;--red:#b42318;--amber:#9a6700}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.hidden{display:none!important}.wrap{max-width:760px;margin:auto;padding:16px 14px 40px}.brand{display:flex;align-items:center;gap:12px;margin:8px 0 20px}.brand img{width:52px;height:52px;object-fit:contain;border-radius:12px;background:#fff}.brand h1{font-size:19px;line-height:1.2;margin:0;color:var(--green)}.brand p{margin:4px 0 0;color:var(--muted);font-size:13px}.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:17px;margin:12px 0;box-shadow:0 2px 10px #102b1908}.card h2{font-size:17px;margin:0 0 13px}.login{max-width:430px;margin:7vh auto}.field{display:block;margin:12px 0}.field span{display:block;font-size:13px;font-weight:650;margin-bottom:6px}.field input,.field select,.field textarea{width:100%;border:1px solid #cbd8d0;border-radius:10px;padding:12px;background:#fff;color:var(--ink);min-height:46px}.field textarea{min-height:74px;resize:vertical}.btn{border:0;border-radius:10px;background:var(--green);color:white;padding:12px 16px;font-weight:700;min-height:46px}.btn:disabled{opacity:.55;cursor:wait}.btn.secondary{background:#e8f1eb;color:var(--green)}.btn.danger{background:#fff0ee;color:var(--red)}.btn.full{width:100%}.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.topline{display:flex;justify-content:space-between;align-items:center;gap:12px}.who{font-weight:750}.muted{color:var(--muted);font-size:13px}.pill{display:inline-flex;align-items:center;border-radius:99px;padding:5px 10px;background:#e8f1eb;color:var(--green);font-size:12px;font-weight:700}.pill.off{background:#fff3d6;color:var(--amber)}.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.stat{background:#f6faf7;border:1px solid var(--line);padding:12px;border-radius:12px}.stat strong{display:block;font-size:22px;color:var(--green)}.stat span{font-size:12px;color:var(--muted)}.nav{display:flex;gap:8px;overflow:auto;padding:3px 0 8px}.nav button{white-space:nowrap;border:1px solid var(--line);background:white;color:var(--green);border-radius:99px;padding:9px 13px;font-weight:650}.nav button.active{background:var(--green);color:#fff;border-color:var(--green)}.item{padding:11px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}.item strong{display:block}.amount{font-weight:800;color:var(--green)}.empty{padding:22px 8px;text-align:center;color:var(--muted)}.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:9;background:#17251d;color:#fff;padding:12px 16px;border-radius:12px;max-width:calc(100% - 28px);box-shadow:0 6px 25px #0003;font-size:14px}.small{font-size:12px}.footer{text-align:center;color:var(--muted);font-size:12px;padding:18px 0}.section-title{display:flex;justify-content:space-between;align-items:center;gap:10px}.section-title h2{margin:0}.search{margin:10px 0}.search input{width:100%;border:1px solid #cbd8d0;border-radius:10px;padding:11px}
-@media(min-width:600px){.stats{grid-template-columns:repeat(4,minmax(0,1fr))}.wrap{padding-top:24px}}
-</style>
-</head>
-<body>
-<div class="wrap">
-  <header class="brand"><img src="./logo.png" alt="Logo PAB Jala Amertha" onerror="this.style.display='none'"><div><h1>PAB Jala Amertha</h1><p>Aplikasi petugas pembayaran</p></div></header>
 
- <section id="loginBox" class="card login">
-    <h2>Masuk PAB Jala Amertha</h2>
-    <p class="muted">Gunakan PIN Admin atau Petugas yang sudah terdaftar. Login pertama kali harus menggunakan internet. Setelah itu, perangkat dapat digunakan saat offline.</p>
-    <label class="field">
-      <span>PIN Admin / Petugas</span>
-      <input id="pin" type="password" inputmode="numeric" autocomplete="current-password" placeholder="Masukkan PIN" maxlength="40">
-    </label>
-    <button id="loginBtn" class="btn full" type="button">Masuk</button>
-    <p class="muted small" style="margin-bottom:0">Pastikan alamat situs adalah GitHub Pages resmi PAB Jala Amertha.</p>
-</section>
-  <main id="app" class="hidden">
-    <section class="card">
-      <div class="topline"><div><div class="who" id="userLabel">Petugas</div><div class="muted" id="wilayahLabel">Wilayah</div></div><div class="row" style="flex:0 0 auto"><span id="netBadge" class="pill">Online</span><button id="logoutBtn" class="btn secondary" type="button">Keluar</button></div></div>
-      <div class="row" style="margin-top:13px"><button id="syncBtn" class="btn full" type="button">Sinkronkan data</button></div>
-      <div class="muted small" id="syncInfo" style="margin-top:8px">Data tersimpan di perangkat ini.</div>
-    </section>
+async function login() {
+  const pin = $('pin').value.trim();
 
-    <nav class="nav"><button data-page="dashboard" class="active" type="button">Ringkasan</button><button data-page="bayar" type="button">Input pembayaran</button><button data-page="warga" type="button">Daftar warga</button><button data-page="riwayat" type="button">Riwayat</button></nav>
+  if (!pin) {
+    toast('PIN harus diisi.');
+    return;
+  }
 
-    <section id="page-dashboard" class="page">
-      <div class="card"><h2>Ringkasan petugas</h2><div class="stats"><div class="stat"><strong id="statWarga">0</strong><span>Warga di wilayah</span></div><div class="stat"><strong id="statTransaksi">0</strong><span>Transaksi tersimpan</span></div><div class="stat"><strong id="statAntrean">0</strong><span>Menunggu sinkron</span></div><div class="stat"><strong id="statTotal">Rp0</strong><span>Total pembayaran tersimpan</span></div></div></div>
-      <div class="card"><div class="section-title"><h2>Pembayaran terbaru</h2><button class="btn secondary" data-goto="riwayat" type="button">Lihat semua</button></div><div id="recentList"></div></div>
-    </section>
+  $('loginBtn').disabled = true;
+  $('loginBtn').textContent = 'Memeriksa…';
 
-    <section id="page-bayar" class="page hidden">
-      <div class="card"><h2>Input pembayaran iuran</h2>
-        <label class="field"><span>Nama warga</span><select id="wargaSelect"><option value="">Memuat daftar warga…</option></select></label>
-        <div class="row"><label class="field"><span>Tanggal pembayaran</span><input id="tanggal" type="date"></label><label class="field"><span>Jumlah (Rp)</span><input id="jumlah" type="number" min="1" step="1000" inputmode="numeric" value="22000"></label></div>
-        <label class="field"><span>Keterangan (opsional)</span><textarea id="keterangan" placeholder="Contoh: Iuran bulan ..."></textarea></label>
-        <button id="saveBtn" class="btn full" type="button">Simpan pembayaran</button>
-        <p class="muted small">Pembayaran disimpan terlebih dahulu di HP. Jika internet tersedia, aplikasi akan mencoba mengirim antrean ke server.</p>
-      </div>
-    </section>
+  try {
+    if (navigator.onLine) {
+      const data = await postApi('login', pin);
 
-    <section id="page-warga" class="page hidden"><div class="card"><div class="section-title"><h2>Daftar warga</h2><span id="wargaCount" class="pill">0 warga</span></div><div class="search"><input id="cariWarga" type="search" placeholder="Cari nama warga…"></div><div id="wargaList"></div></div></section>
+      if (!data || !data.user ||
+          !['admin', 'petugas'].includes(
+            String(data.user.peran || '').toLowerCase()
+          )) {
+        throw new Error('Data akun tidak dikenali oleh server.');
+      }
 
-    <section id="page-riwayat" class="page hidden"><div class="card"><div class="section-title"><h2>Riwayat pembayaran</h2><button id="refreshBtn" class="btn secondary" type="button">Muat ulang</button></div><div id="historyList"></div></div></section>
-  </main>
-  <div class="footer">PAB Jala Amertha · Bersama mengalirkan Manfaat</div>
-</div>
-<div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
-<script>
-'use strict';
-const API_URL='https://script.google.com/macros/s/AKfycbx4M1PFxq-3tHx4INAoh-hiYwqiDsayhBlOy7Xm8cVtgRavHyMvQhuhdROZChmktzlu1Q/exec';
-const DB_NAME='PABJalaAmerthaPWA',DB_VERSION=1;
-let db=null,PIN='',DATA=null,syncing=false,currentPage='dashboard',toastTimer=null;
-const $=id=>document.getElementById(id);
-function toast(message){const el=$('toast');el.textContent=message;el.classList.remove('hidden');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.add('hidden'),4500)}
-function today(){const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
-function rupiah(n){return new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(Number(n)||0)}
-function idBaru(){return (crypto.randomUUID?crypto.randomUUID():('req-'+Date.now()+'-'+Math.random().toString(36).slice(2)))}
-function openDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open(DB_NAME,DB_VERSION);req.onupgradeneeded=()=>{const d=req.result;if(!d.objectStoreNames.contains('kv'))d.createObjectStore('kv');if(!d.objectStoreNames.contains('queue'))d.createObjectStore('queue',{keyPath:'request_id'})};req.onsuccess=()=>{db=req.result;resolve(db)};req.onerror=()=>reject(req.error)})}
-function kvGet(key){return new Promise((resolve,reject)=>{const r=db.transaction('kv','readonly').objectStore('kv').get(key);r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}
-function kvSet(key,value){return new Promise((resolve,reject)=>{const r=db.transaction('kv','readwrite').objectStore('kv').put(value,key);r.onsuccess=()=>resolve();r.onerror=()=>reject(r.error)})}
-function queuePut(item){return new Promise((resolve,reject)=>{const r=db.transaction('queue','readwrite').objectStore('queue').put(item);r.onsuccess=()=>resolve();r.onerror=()=>reject(r.error)})}
-function queueDel(id){return new Promise((resolve,reject)=>{const r=db.transaction('queue','readwrite').objectStore('queue').delete(id);r.onsuccess=()=>resolve();r.onerror=()=>reject(r.error)})}
-function queueAll(){return new Promise((resolve,reject)=>{const r=db.transaction('queue','readonly').objectStore('queue').getAll();r.onsuccess=()=>resolve(r.result||[]);r.onerror=()=>reject(r.error)})}
-async function hashPin(pin,salt){const enc=new TextEncoder();const key=await crypto.subtle.importKey('raw',enc.encode(pin),'PBKDF2',false,['deriveBits']);const bits=await crypto.subtle.deriveBits({name:'PBKDF2',salt:enc.encode(salt),iterations:160000,hash:'SHA-256'},key,256);return Array.from(new Uint8Array(bits),b=>b.toString(16).padStart(2,'0')).join('')}
-function postApi(action,pin,pembayaran){return new Promise((resolve,reject)=>{
-  const requestId=idBaru(),frame=document.createElement('iframe'),form=document.createElement('form');
-  frame.name='pab_frame_'+requestId.replace(/[^a-zA-Z0-9]/g,'');frame.style.display='none';frame.setAttribute('aria-hidden','true');
-  form.method='POST';form.action=API_URL;form.target=frame.name;form.style.display='none';
-  const payload={action,pin,requestId};if(pembayaran)payload.pembayaran=pembayaran;
-  const field=document.createElement('input');field.type='hidden';field.name='payload';field.value=JSON.stringify(payload);form.appendChild(field);
-  let finished=false;let timer;
-  const finish=(error,value)=>{if(finished)return;finished=true;window.removeEventListener('message',listener);clearTimeout(timer);form.remove();frame.remove();error?reject(error):resolve(value)};
-  const listener=event=>{const d=event.data;if(!d||typeof d!=='object'||d.requestId!==requestId)return;finish(d.ok?null:new Error(d.error||'Permintaan ditolak server.'),d.result)};
-  window.addEventListener('message',listener);document.body.appendChild(frame);document.body.appendChild(form);
-  timer=setTimeout(()=>finish(new Error('Server tidak memberi jawaban dalam 45 detik. Periksa koneksi dan penerapan Apps Script.')),45000);
-  try{form.submit()}catch(e){finish(e)}
-})}
-function setOnlineUI(){const online=navigator.onLine;$('netBadge').textContent=online?'Online':'Offline';$('netBadge').classList.toggle('off',!online)}
-function showPage(page){currentPage=page;document.querySelectorAll('.page').forEach(x=>x.classList.add('hidden'));$('page-'+page).classList.remove('hidden');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));if(page==='warga')renderWarga();if(page==='riwayat')renderHistory()}
-function visibleWarga(){return (DATA&&Array.isArray(DATA.warga)?DATA.warga:[]).filter(w=>!w.status||String(w.status).toLowerCase()!=='nonaktif')}
-function renderWarga(){const q=$('cariWarga').value.trim().toLowerCase(),items=visibleWarga().filter(w=>String(w.nama||'').toLowerCase().includes(q));$('wargaCount').textContent=items.length+' warga';$('wargaList').innerHTML=items.length?items.map(w=>`<div class="item"><strong>${escapeHtml(w.nama||'-')}</strong><span class="muted">${escapeHtml(w.wilayah||'')} ${w.golongan?'· '+escapeHtml(w.golongan):''}</span></div>`).join(''):'<div class="empty">Warga tidak ditemukan.</div>'}
-function renderSelect(){const list=visibleWarga().slice().sort((a,b)=>String(a.nama||'').localeCompare(String(b.nama||''),'id'));$('wargaSelect').innerHTML='<option value="">Pilih nama warga</option>'+list.map((w,i)=>`<option value="${i}">${escapeHtml(w.nama||'')} — ${escapeHtml(w.wilayah||'')}</option>`).join('');$('wargaSelect')._rows=list}
-function escapeHtml(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function transactions(){return DATA&&Array.isArray(DATA.iuran)?DATA.iuran:[]}
-async function render(){if(!DATA)return;const q=await queueAll(),tx=transactions();$('statWarga').textContent=visibleWarga().length;$('statTransaksi').textContent=tx.length;$('statAntrean').textContent=q.length;$('statTotal').textContent=rupiah(tx.reduce((s,x)=>s+Number(x.iuran||0),0));$('syncInfo').textContent=q.length?`${q.length} pembayaran menunggu dikirim ke server.`:'Tidak ada pembayaran yang menunggu sinkronisasi.';renderSelect();renderRecent();setOnlineUI();}
-function renderRecent(){const items=transactions().slice().reverse().slice(0,5);$('recentList').innerHTML=items.length?items.map(x=>`<div class="item"><strong>${escapeHtml(x.nama||'-')}</strong><span class="muted">${escapeHtml(x.tanggal||'')} · ${escapeHtml(x.keterangan||'Pembayaran iuran')}</span><div class="amount">${rupiah(x.iuran)}</div></div>`).join(''):'<div class="empty">Belum ada transaksi dari server.</div>'}
-async function renderHistory(){const pending=await queueAll(),saved=transactions().slice().reverse();const pendingHtml=pending.map(x=>`<div class="item"><strong>${escapeHtml(x.nama||'-')} <span class="pill off">Menunggu sinkron</span></strong><span class="muted">${escapeHtml(x.tanggal||'')}</span><div class="amount">${rupiah(x.iuran)}</div></div>`).join('');const savedHtml=saved.map(x=>`<div class="item"><strong>${escapeHtml(x.nama||'-')}</strong><span class="muted">${escapeHtml(x.tanggal||'')} · ${escapeHtml(x.keterangan||'Pembayaran iuran')}</span><div class="amount">${rupiah(x.iuran)}</div></div>`).join('');$('historyList').innerHTML=(pendingHtml+savedHtml)||'<div class="empty">Belum ada pembayaran.</div>'}
-async function login(){const pin=$('pin').value.trim();if(!pin){toast('PIN harus diisi.');return}$('loginBtn').disabled=true;$('loginBtn').textContent='Memeriksa…';try{
-  if(!data||!data.user||!['admin','petugas'].includes(String(data.user.peran||'').toLowerCase()))throw new Error('Data akun tidak dikenali oleh server.');PIN=pin;DATA=data;await kvSet('snapshot',data);const salt=idBaru();await kvSet('credential',{salt,hash:await hashPin(pin,salt)});await enterApp();toast('Login online berhasil. Data tersimpan di perangkat.');return}
-  const cred=await kvGet('credential'),snap=await kvGet('snapshot');if(!cred||!snap)throw new Error('Perangkat ini belum pernah login online. Hubungkan internet untuk login pertama kali.');if(await hashPin(pin,cred.salt)!==cred.hash)throw new Error('PIN tidak cocok dengan akses offline di perangkat ini.');PIN=pin;DATA=snap;await enterApp();toast('Login offline berhasil. Menggunakan salinan data terakhir.');
- }catch(e){toast(e.message||String(e))}finally{$('loginBtn').disabled=false;$('loginBtn').textContent='Masuk'}}
-async function enterApp(){$('loginBox').classList.add('hidden');$('app').classList.remove('hidden');$('pin').value='';$('userLabel').textContent=DATA.user.nama||'Petugas';$('wilayahLabel').textContent='Wilayah '+(DATA.user.wilayah||'-');$('tanggal').value=today();await render();showPage('dashboard');if(navigator.onLine)syncQueue(false)}
-async function savePayment(){const rows=$('wargaSelect')._rows||[],idx=$('wargaSelect').value;if(idx===''){toast('Pilih nama warga terlebih dahulu.');return}const warga=rows[Number(idx)],amount=Number($('jumlah').value);if(!warga){toast('Data warga tidak ditemukan. Muat ulang data.');return}if(!Number.isFinite(amount)||amount<=0){toast('Jumlah pembayaran harus lebih dari nol.');return}const item={request_id:idBaru(),tanggal:$('tanggal').value||today(),wilayah:warga.wilayah||DATA.user.wilayah||'',nama:warga.nama||'',iuran:amount,keterangan:$('keterangan').value.trim(),dibuat_oleh:DATA.user.nama||''};$('saveBtn').disabled=true;try{await queuePut(item);$('wargaSelect').value='';$('jumlah').value='22000';$('keterangan').value='';toast('Pembayaran tersimpan di HP.');await render();await renderHistory();if(navigator.onLine)await syncQueue(false)}catch(e){toast('Gagal menyimpan di perangkat: '+e.message)}finally{$('saveBtn').disabled=false}}
-async function syncQueue(showMessage=true){if(syncing)return;if(!navigator.onLine){if(showMessage)toast('Tidak ada internet. Antrean tetap aman di HP.');return}if(!PIN){if(showMessage)toast('Silakan login terlebih dahulu.');return}syncing=true;$('syncBtn').disabled=true;$('syncBtn').textContent='Menyinkronkan…';let sent=0;try{const items=await queueAll();for(const item of items){await postApi('simpanIuran',PIN,item);await queueDel(item.request_id);sent++}const fresh=await postApi('ambilData',PIN);if(!fresh||!fresh.user)throw new Error('Server mengirim data yang tidak lengkap.');DATA=fresh;await kvSet('snapshot',DATA);await render();await renderHistory();if(showMessage||sent)toast(sent?sent+' pembayaran berhasil dikirim.':'Data berhasil diperbarui dari server.')}catch(e){toast('Sinkronisasi belum selesai: '+e.message+'. Antrean yang belum terkirim tetap tersimpan.')}finally{syncing=false;$('syncBtn').disabled=false;$('syncBtn').textContent='Sinkronkan data';await render()}}
-function logout(){PIN='';DATA=null;$('app').classList.add('hidden');$('loginBox').classList.remove('hidden');$('pin').value='';toast('Anda telah keluar. Data offline tetap tersimpan di perangkat.')}
-async function init(){try{await openDB();$('tanggal').value=today();$('loginBtn').addEventListener('click',login);$('pin').addEventListener('keydown',e=>{if(e.key==='Enter')login()});$('saveBtn').addEventListener('click',savePayment);$('syncBtn').addEventListener('click',()=>syncQueue(true));$('logoutBtn').addEventListener('click',logout);$('refreshBtn').addEventListener('click',()=>syncQueue(true));$('cariWarga').addEventListener('input',renderWarga);document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));document.querySelectorAll('[data-goto]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.goto)));window.addEventListener('online',()=>{setOnlineUI();if(PIN)syncQueue(false)});window.addEventListener('offline',setOnlineUI);setOnlineUI();if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});const saved=await kvGet('snapshot');if(saved){$('loginBox').querySelector('p').textContent='Perangkat ini memiliki data tersimpan. Masukkan PIN petugas untuk login online atau offline.'}}catch(e){toast('Persiapan aplikasi gagal: '+e.message)}}
-init();
-</script>
-</body>
-</html>
+      PIN = pin;
+      DATA = data;
+
+      await kvSet('snapshot', data);
+
+      const salt = idBaru();
+      await kvSet('credential', {
+        salt: salt,
+        hash: await hashPin(pin, salt)
+      });
+
+      await enterApp();
+      toast('Login online berhasil.');
+      return;
+    }
+
+    const cred = await kvGet('credential');
+    const snap = await kvGet('snapshot');
+
+    if (!cred || !snap) {
+      throw new Error('Login pertama harus menggunakan internet.');
+    }
+
+    if (await hashPin(pin, cred.salt) !== cred.hash) {
+      throw new Error('PIN tidak cocok dengan akses offline.');
+    }
+
+    PIN = pin;
+    DATA = snap;
+
+    await enterApp();
+    toast('Login offline berhasil.');
+
+  } catch (e) {
+    toast(e.message || String(e));
+
+  } finally {
+    $('loginBtn').disabled = false;
+    $('loginBtn').textContent = 'Masuk';
+  }
+}
