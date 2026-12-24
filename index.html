@@ -1,4 +1,69 @@
 
+async function masuk() {
+  const p = $('pin').value.trim();
+
+  if (!p) {
+    toast('PIN harus diisi.');
+    return;
+  }
+
+  $('loginBtn').disabled = true;
+
+  try {
+    if (navigator.onLine) {
+      const data = await postApi('login', p);
+
+      if (!data || !data.user ||
+          !['admin', 'petugas'].includes(
+            String(data.user.peran || '').toLowerCase()
+          )) {
+        throw new Error('Akun tidak dikenali oleh server.');
+      }
+
+      PIN = p;
+      DATA = data;
+
+      await kvSet('snapshot', data);
+
+      const salt = crypto.randomUUID
+        ? crypto.randomUUID()
+        : String(Date.now()) + Math.random();
+
+      await kvSet('credential', {
+        salt: salt,
+        hash: await hashPin(p, salt),
+        user: data.user
+      });
+
+      await masukTampilan();
+      toast('Login online berhasil.');
+      return;
+    }
+
+    const cred = await kvGet('credential');
+    const snap = await kvGet('snapshot');
+
+    if (!cred || !snap) {
+      throw new Error('Login pertama harus menggunakan internet.');
+    }
+
+    if (await hashPin(p, cred.salt) !== cred.hash) {
+      throw new Error('PIN tidak cocok.');
+    }
+
+    PIN = p;
+    DATA = snap;
+
+    await masukTampilan();
+    toast('Login offline berhasil.');
+
+  } catch (e) {
+    toast(e.message || String(e));
+  } finally {
+    $('loginBtn').disabled = false;
+  }
+}
+
 async function login() {
   const pin = $('pin').value.trim();
 
