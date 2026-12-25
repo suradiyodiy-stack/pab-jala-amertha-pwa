@@ -1,10 +1,17 @@
-const CACHE_NAME = 'pab-jala-amertha-pwa-v2';
-const FILES = ['./', './index.html', './manifest.webmanifest'];
+const CACHE_NAME = 'pab-jala-amertha-pwa-v3';
+const APP_FILES = [
+  './',
+  './index.html',
+  './manifest.webmanifest',
+  './logo.png',
+  './icon-192.png',
+  './icon-512.png'
+];
 
 self.addEventListener('install', event => {
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then(cache => cache.addAll(FILES))
+      .then(cache => cache.addAll(APP_FILES).catch(() => Promise.resolve()))
       .then(() => self.skipWaiting())
   );
 });
@@ -12,23 +19,44 @@ self.addEventListener('install', event => {
 self.addEventListener('activate', event => {
   event.waitUntil(
     caches.keys()
-      .then(keys => Promise.all(keys.filter(k => k.startsWith('pab-jala-amertha-pwa-') && k !== CACHE_NAME).map(k => caches.delete(k))))
+      .then(keys => Promise.all(
+        keys.filter(key => key.startsWith('pab-jala-amertha-pwa-') && key !== CACHE_NAME)
+          .map(key => caches.delete(key))
+      ))
       .then(() => self.clients.claim())
   );
 });
 
 self.addEventListener('fetch', event => {
-  const req = event.request;
-  if (req.method !== 'GET') return;
-  const url = new URL(req.url);
+  const request = event.request;
+  if (request.method !== 'GET') return;
+
+  const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
+
+  // Always try the latest page from GitHub first; use cache only when offline.
+  if (request.mode === 'navigate' || url.pathname.endsWith('/index.html')) {
+    event.respondWith(
+      fetch(request)
+        .then(response => {
+          if (response && response.ok) {
+            const copy = response.clone();
+            caches.open(CACHE_NAME).then(cache => cache.put('./index.html', copy));
+          }
+          return response;
+        })
+        .catch(() => caches.match('./index.html'))
+    );
+    return;
+  }
+
   event.respondWith(
-    fetch(req).then(response => {
+    caches.match(request).then(cached => cached || fetch(request).then(response => {
       if (response && response.ok) {
         const copy = response.clone();
-        caches.open(CACHE_NAME).then(cache => cache.put(req, copy));
+        caches.open(CACHE_NAME).then(cache => cache.put(request, copy));
       }
       return response;
-    }).catch(() => caches.match(req).then(hit => hit || caches.match('./index.html')))
+    }))
   );
 });
